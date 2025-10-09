@@ -45,7 +45,7 @@ export class ImageProcessingStack extends cdk.Stack {
         type: dynamodb.AttributeType.STRING
       },
       billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
-      removalPolicy: cdk.RemovalPolicy.DESTROY // For development
+      removalPolicy: cdk.RemovalPolicy.DESTROY 
     })
 
     // DynamoDB Table for processing status
