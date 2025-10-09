@@ -1,0 +1,36 @@
+{
+  "name": "aws-image-processing-pipeline",
+  "version": "0.1.0",
+  "bin": {
+    "aws-image-processing-pipeline": "src/bin/aws-image-processing-pipeline.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "jest",
+    "test-pipeline": "node scripts/test-pipeline.js",
+    "cdk": "cdk"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "22.7.9",
+    "aws-cdk": "2.1029.4",
+    "jest": "^29.7.0",
+    "sharp": "^0.34.4",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.6.3"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.902.0",
+    "@aws-sdk/client-s3": "^3.901.0",
+    "@aws-sdk/client-sqs": "^3.901.0",
+    "@aws-sdk/lib-dynamodb": "^3.902.0",
+    "@aws-sdk/s3-request-presigner": "^3.901.0",
+    "@types/aws-lambda": "^8.10.155",
+    "@types/uuid": "^10.0.0",
+    "aws-cdk-lib": "^2.219.0",
+    "constructs": "^10.4.2",
+    "uuid": "^13.0.0"
+  }
+}
