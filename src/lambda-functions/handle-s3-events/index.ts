@@ -27,6 +27,7 @@ export const handler = async (event: S3Event): Promise<void> => {
         continue
       }
 
+      // AWS: на цьому етапі ми створюємо запис в таблиці IMAGES_TABLE_NAME а не в generate-presigned-url
       try {
         await docClient.send(
           new UpdateCommand({
