@@ -18,6 +18,7 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
     console.log('Event:', JSON.stringify(event, null, 2))
 
     const body = event.body ? JSON.parse(event.body) : {}
+    // AWS: звідки юзер має отримати contentType?
     const { fileName, contentType = 'image/jpeg' } = body
 
     if (!fileName) {
@@ -45,6 +46,8 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
 
     const presignedUrl = await getSignedUrl(s3Client, command, { expiresIn: 300 }) 
 
+    // AWS: ти робиш 2 таблиці в DynamoDB. Одна для зберігання інформації про зображення, а інша для зберігання статусу обробки
+    // Чому не зробити одну таблицю?
     await docClient.send(
       new PutCommand({
         TableName: IMAGES_TABLE_NAME,

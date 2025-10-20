@@ -37,6 +37,7 @@ export const handler = async (event: SQSEvent): Promise<void> => {
 
         const imageBuffer = Buffer.from(await getObjectResponse.Body.transformToByteArray())
 
+        // AWS: треба перевіряти який є формат і сайз файлу перед обробкою
         const processedImageBuffer = await sharp(imageBuffer)
           .resize(400, 400, {
             fit: 'inside',
